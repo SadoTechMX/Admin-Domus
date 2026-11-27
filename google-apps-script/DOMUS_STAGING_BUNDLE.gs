@@ -2396,9 +2396,9 @@ function renderSharedDomusAgendaQa_() {
   const source = book.getSheetByName('AGENDA_COMPARTIDA_QA');
   const events = book.getSheetByName('EVENTOS_COMPARTIDOS_QA');
   const schedule = source ? source.getRange('A2:J35').getValues().filter(row =>
-    ['desatada-trasuix','universidad-del-swinger'].includes(row[0]) && row[8] === true && row[9] === 'solo-informativo'
+    ['desatada-trasuix','universidad-del-swinger','ursiverso'].includes(row[0]) && row[8] === true && row[9] === 'solo-informativo'
   ).map(row => '<article><h2>'+html(row[2])+'</h2><p>'+ (row[5] === 'TH' ? 'Jueves: ' : '') +html(row[6])+'</p><p>'+html(row[7])+'</p></article>').join('') : '';
-  const dated = events ? events.getRange('A2:I35').getDisplayValues().filter(row => row[0] === 'vanthyum-20261128' && row[8].indexOf('Informativo') === 0)
-    .map(row => '<article><h2>'+html(row[1])+'</h2><p>28 nov · 9:00 p. m. a 29 nov · 6:00 a. m.</p><p>Sede: '+(row[5]?html(row[5]):'por confirmar')+'</p><p>'+html(row[6])+'</p></article>').join('') : '';
+  const dated = events ? events.getRange('A2:K35').getDisplayValues().filter(row => ['vanthyum-20261128','ursiverso-20261127'].includes(row[0]) && row[8].indexOf('Informativo') === 0)
+    .map(row => '<article><h2>'+html(row[1])+'</h2><p>'+(row[0]==='ursiverso-20261127'?'27 nov · desde las 10:00 p. m.':'28 nov · 9:00 p. m. a 29 nov · 6:00 a. m.')+'</p>'+(row[0]==='ursiverso-20261127'&&/^\d{1,5}$/.test(row[10])?'<p>Cover anunciado: $'+html(row[10])+' MXN</p>':'')+'<p>Sede: '+(row[5]?html(row[5]):'por confirmar')+'</p><p>'+html(row[6])+'</p></article>').join('') : '';
   return HtmlService.createHtmlOutput('<!doctype html><html lang="es"><meta charset="utf-8"><body style="background:#181218;color:#f9edeb;font:1.1rem system-ui,sans-serif;padding:1.25rem"><main><h1>DOMUS OS · Agenda informativa de pruebas</h1><p>Solo lectura. No activa Caja, Accesos ni cobros.</p>'+(schedule+dated||'<p>Sin programación para mostrar.</p>')+'</main></body></html>').setTitle('DOMUS OS · Agenda QA').addMetaTag('viewport','width=device-width, initial-scale=1');
 }
